@@ -8,7 +8,7 @@
     try { const url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : ''; }
     catch { return ''; }
   };
-  const tags = (values) => `<ul class="tags" aria-label="사용 기술">${values.map((tag) => `<li>${escape(tag)}</li>`).join('')}</ul>`;
+  const tags = (values, label = '사용 기술') => `<ul class="tags" aria-label="${escape(label)}">${values.map((tag) => `<li>${escape(tag)}</li>`).join('')}</ul>`;
   const link = (url, label, className = 'button secondary') => {
     const href = safeUrl(url);
     return href ? `<a class="${className}" href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>` : '';
@@ -24,6 +24,7 @@
   $('#about-description').textContent = data.profile.aboutDescription;
   $('#education').textContent = data.profile.education || '학교·전공, 교육과정, 자격증을 정리해 추가할 예정입니다.';
   $('.pending-profile .pending-tag').hidden = Boolean(data.profile.education);
+  $('#certifications').innerHTML = tags(data.profile.certifications || [], '자격');
   $('#focus-list').innerHTML = data.profile.focus.map((item) => `<div class="focus-item"><span class="focus-icon" aria-hidden="true">${escape(item.icon)}</span><div><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p></div></div>`).join('');
   $('#skills-grid').innerHTML = data.skills.map((skill) => `<article class="skill-card"><span class="skill-icon" aria-hidden="true">${escape(skill.icon)}</span><h3>${escape(skill.title)}</h3><p>${escape(skill.description)}</p>${tags(skill.tags)}</article>`).join('');
   const preview = (project) => project.id === 'maeum'
@@ -44,8 +45,10 @@
   function openProject(project, button) {
     opener = button;
     const sourceLink = link(project.sourceUrl, 'GitHub 저장소');
-    const demoLink = link(project.demoUrl, '시연 보기');
-    $('#dialog-content').innerHTML = `<p class="eyebrow">${escape(project.type)}</p><h2 id="dialog-title" class="dialog-title">${escape(project.title)}</h2><p class="dialog-summary">${escape(project.summary)}</p><dl class="project-meta"><div><dt>프로젝트 구성</dt><dd>${escape(project.team)}</dd></div><div><dt>맡은 역할</dt><dd>${escape(project.role)}</dd></div><div><dt>개발 기간</dt><dd>${escape(project.period || '추가 예정')}</dd></div></dl><section class="dialog-section"><h3>사용자 경험의 흐름</h3><ol class="flow-list">${project.flow.map((step) => `<li>${escape(step)}</li>`).join('')}</ol></section><section class="dialog-section"><h3>주요 기능</h3><ul class="detail-list">${project.features.map((feature) => `<li>${escape(feature)}</li>`).join('')}</ul></section><section class="dialog-section"><h3>기술 구성</h3><p>${escape(project.architecture)}</p>${tags(project.tags)}</section>${detailSection('구체적인 개인 기여', project.contribution, '직접 구현한 기능과 담당 범위를 정리해 추가할 예정입니다.')}${detailSection('문제 해결 경험', project.troubleshooting, '개발 중 겪은 문제, 원인, 해결 과정과 결과를 추가할 예정입니다.')}${detailSection('성과와 회고', project.results, '확인 가능한 결과와 프로젝트에서 배운 점을 추가할 예정입니다.')}<div class="dialog-gallery">${project.gallery.map((image) => `<figure><img src="${escape(image.src)}" alt="${escape(image.alt)}" loading="lazy"><figcaption>${escape(image.caption)}</figcaption></figure>`).join('')}</div><div class="dialog-links">${sourceLink || '<span class="pending-link">프로젝트 소스 링크 추가 예정</span>'} ${demoLink}</div>`;
+    const demos = project.demos?.length ? project.demos : (project.demoUrl ? [{ url: project.demoUrl, label: '시연 보기' }] : []);
+    const demoLinks = demos.map((demo) => link(demo.url, demo.label)).join(' ');
+    const projectLinks = (sourceLink || '<span class="pending-link">프로젝트 소스 링크 추가 예정</span>') + ' ' + (demoLinks || '<span class="pending-link">시연 영상 추가 예정</span>');
+    $('#dialog-content').innerHTML = `<p class="eyebrow">${escape(project.type)}</p><h2 id="dialog-title" class="dialog-title">${escape(project.title)}</h2><p class="dialog-summary">${escape(project.summary)}</p><div class="dialog-links">${projectLinks}</div><dl class="project-meta"><div><dt>프로젝트 구성</dt><dd>${escape(project.team)}</dd></div><div><dt>맡은 역할</dt><dd>${escape(project.role)}</dd></div><div><dt>개발 기간</dt><dd>${escape(project.period || '추가 예정')}</dd></div></dl>${project.purpose ? detailSection('기획 배경과 대상 사용자', project.purpose, '') : ''}<section class="dialog-section"><h3>사용자 경험의 흐름</h3><ol class="flow-list">${project.flow.map((step) => `<li>${escape(step)}</li>`).join('')}</ol></section><section class="dialog-section"><h3>주요 기능</h3><ul class="detail-list">${project.features.map((feature) => `<li>${escape(feature)}</li>`).join('')}</ul></section><section class="dialog-section"><h3>기술 구성</h3><p>${escape(project.architecture)}</p>${tags(project.tags)}</section>${detailSection('구체적인 개인 기여', project.contribution, '직접 구현한 기능과 담당 범위를 정리해 추가할 예정입니다.')}${detailSection('문제 해결 경험', project.troubleshooting, '개발 중 겪은 문제, 원인, 해결 과정과 결과를 추가할 예정입니다.')}${detailSection('확인한 결과', project.results, '확인 가능한 결과를 추가할 예정입니다.')}${project.lessons ? detailSection('배운 점', project.lessons, '') : ''}<div class="dialog-gallery">${project.gallery.map((image) => `<figure><img src="${escape(image.src)}" alt="${escape(image.alt)}" loading="lazy"><figcaption>${escape(image.caption)}</figcaption></figure>`).join('')}</div>`;
     dialog.showModal();
     dialog.scrollTop = 0;
     document.body.classList.add('modal-open');

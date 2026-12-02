@@ -1,64 +1,186 @@
-/*
- * 포트폴리오 내용 편집 파일
- * 따옴표 안의 문구를 수정한 뒤 GitHub main 브랜치에 저장하면 페이지에 반영됩니다.
- * 비어 있는 값(null 또는 "")은 준비 중 안내로 표시됩니다.
- * 예시 기여율과 미확인 성과는 넣지 않았습니다. 확인된 내용으로 직접 채워 주세요.
+/* 포트폴리오 내용 편집 파일. 문구를 수정한 뒤 main 브랜치에 저장하세요.
+ * 빈 값은 추가 예정으로 표시됩니다. features는 팀 기능, contribution은 개인 담당 업무입니다.
  */
 window.PORTFOLIO = {
-  profile: {
-    name: "박태현",
-    github: "https://github.com/taehyunpark84-lang",
-    email: "", // TODO: 공개할 이메일 입력
-    education: "", // TODO: 학력·교육·자격
-    heroDescription: "공감형 AI 대화 앱과 타이어 진단 웹 서비스를 만들며, AI 기능이 실제 사용자 경험으로 이어지는 과정을 배우고 있습니다.",
-    aboutLead: "사용자의 감정부터 이동의 안전까지, 일상에 닿는 AI 서비스를 만듭니다.",
-    aboutDescription: "‘마음이 머무는 곳’에서는 감정 대화와 창작 경험을, ‘DRIVE WELL’에서는 이미지 진단과 예약 흐름을 다뤘습니다. 모델과 API를 서비스에 연결하고, 사용자가 기능을 자연스럽게 경험할 수 있는 흐름을 고민합니다.",
-    focus: [
-      { icon: "AI", title: "AI를 서비스에 연결", description: "감정 분류, 이미지 진단, 생성형 AI를 서비스 흐름에 적용합니다." },
-      { icon: "{ }", title: "화면에서 기능까지", description: "대화와 저장, 진단과 예약처럼 연결된 사용자 경험을 고민합니다." },
-      { icon: "+", title: "팀과 함께 완성", description: "개발과 핵심 기능 구현에 참여하고, 팀장과 발표 역할을 경험했습니다." }
+  "profile": {
+    "name": "박태현",
+    "github": "https://github.com/taehyunpark84-lang",
+    "email": "dreaming1103@naver.com",
+    "education": "전자통신컴퓨터공학부 졸업\n\n스마트인재개발원\n헬스케어 AX 서비스 개발 과정\n2026.06 ~ 2026.12 · 6개월 이수",
+    "heroDescription": "사용자의 불편을 구체적인 기능으로 정리하고, AI를 활용해 서비스로 연결합니다. 공감형 대화 앱 기획·개발과 타이어 진단 웹 서비스의 PM을 경험했습니다.",
+    "aboutLead": "기획이 실제 서비스가 되는 과정을 경험한 신입 기획·AI 서비스 개발자입니다.",
+    "aboutDescription": "‘마음이 머무는 곳’의 기본 아이디어와 채팅 공간을 기획하고, Codex를 활용해 채팅·이미지 생성 기능을 구현했습니다. ‘DRIVE WELL’에서는 PM으로 일정과 산출 문서를 관리하고 팀원 간 조율을 맡았으며, YOLO 학습과 OpenAI 진단 기능 구현에 참여했습니다.",
+    "focus": [
+      {
+        "icon": "?",
+        "title": "사용자 문제에서 시작하는 기획",
+        "description": "누구의 어떤 불편을 해결할지 정하고, 필요한 기능과 사용자 흐름을 구체화합니다."
+      },
+      {
+        "icon": "AI",
+        "title": "AI를 활용한 서비스 구현",
+        "description": "YOLO와 OpenAI API를 연결하고, 생성형 AI 개발 도구를 활용해 기획을 구현합니다."
+      },
+      {
+        "icon": "+",
+        "title": "팀의 진행을 연결하는 PM",
+        "description": "일정 관리와 산출 문서 작성, 팀원 간 조율을 담당한 경험이 있습니다."
+      }
+    ],
+    "certifications": [
+      "전자기사",
+      "Azure AI Fundamentals (AI-901)",
+      "정보처리기사 필기 합격"
     ]
   },
-  skills: [
-    { icon: "✳", title: "AI & Generative AI", description: "감정 분류와 이미지 진단, 대화·이미지·시 생성", tags: ["Python", "YOLO", "KoBERT / KoELECTRA", "OpenAI API", "Prompt Design"] },
-    { icon: "{ }", title: "Backend & Data", description: "서비스 API와 회원·차량·예약 데이터 흐름", tags: ["Java", "Spring Boot", "FastAPI", "MySQL"] },
-    { icon: "</>", title: "Web & Tools", description: "웹 화면, 지도 연동과 모델 학습 도구", tags: ["HTML · CSS · JavaScript", "JSP", "Bootstrap", "Kakao Maps", "GitHub", "Colab", "Roboflow"] }
-  ],
-  projects: [
+  "skills": [
     {
-      id: "maeum", title: "마음이 머무는 곳", type: "ANDROID APP · EMOTIONAL AI", previewLabel: "A SPACE FOR YOUR MIND", previewCaption: "공간, 대화, 그리고 마음의 기록",
-      summary: "공간에 몰입하며 AI와 대화하고, 감정을 그림과 시로 남기는 공감형 AI 챗봇 앱입니다.",
-      team: "5인 팀 프로젝트", role: "개발 · 핵심 기능 구현", period: "", // TODO: 기간 입력
-      tags: ["OpenAI API", "KoBERT / KoELECTRA", "Prompt Design"],
-      flow: ["공간 선택", "AI 대화", "감정 분류·요약 확인", "그림·시 생성", "전시실 저장"],
-      features: ["풍경, 배경음, AI 캐릭터가 결합된 공간별 대화 경험", "대화에서 감정을 분류하고 사용자가 요약을 확인·수정하는 흐름", "대화와 감정을 바탕으로 이미지와 시를 생성하고 마음의 전시실에 저장"],
-      architecture: "OpenAI API를 활용한 대화·콘텐츠 생성과 KoBERT/KoELECTRA 기반 감정 분류를 Android 앱의 사용자 흐름으로 연결했습니다.",
-      contribution: "", // TODO: 본인이 직접 구현한 기능과 범위를 구체적으로 작성
-      troubleshooting: "", // TODO: 문제 → 원인 → 해결 → 결과
-      results: "", // TODO: 확인 가능한 결과·검증 수치·회고
-      sourceUrl: "", // TODO: 프로젝트 GitHub 저장소 URL
-      demoUrl: "", // TODO: 시연 영상 또는 서비스 URL
-      gallery: [
-        { src: "./assets/maeum-chat.jpg", caption: "공간 몰입형 AI 대화", alt: "숲 풍경에서 AI 캐릭터와 대화하는 앱 화면" },
-        { src: "./assets/maeum-gallery.jpg", caption: "마음의 전시실", alt: "생성한 그림과 시를 보관하는 앱 전시실 화면" }
+      "icon": "✳",
+      "title": "AI & Generative AI",
+      "description": "이미지 진단, 대화·이미지 생성과 페르소나 설정",
+      "tags": [
+        "Python",
+        "YOLO",
+        "OpenAI API",
+        "Prompt Design",
+        "Codex"
       ]
     },
     {
-      id: "drivewell", title: "DRIVE WELL", type: "WEB SERVICE · COMPUTER VISION", previewLabel: "A BETTER WAY TO DRIVE", previewCaption: "사진 진단부터 교체 예약까지",
-      summary: "타이어 사진을 AI로 점검하고, 주변 매장 탐색과 방문·픽업 예약까지 이어주는 웹 서비스입니다.",
-      team: "3인 팀 프로젝트", role: "팀장 · 발표 · 개발", period: "", // TODO: 기간 입력
-      tags: ["YOLO", "OpenAI API", "Spring Boot", "FastAPI", "MySQL"],
-      flow: ["사진 업로드", "AI 진단", "매장·타이어 선택", "방문·픽업 예약", "이력 관리"],
-      features: ["YOLO 빠른 진단과 OpenAI 정밀 진단으로 타이어 사진 점검", "Kakao Maps를 활용한 주변 매장 탐색과 호환 타이어 선택", "방문·픽업 예약, 차량 및 예약 이력 관리"],
-      architecture: "JSP·Bootstrap 화면에서 Spring Boot의 회원·차량·예약 기능으로 연결하고, FastAPI에서 YOLO와 OpenAI 진단을 분기하는 구조입니다. 데이터 저장에는 MySQL을 사용했습니다.",
-      contribution: "", // TODO: 팀장 역할 사례와 직접 구현한 기능 작성
-      troubleshooting: "", // TODO: 문제 → 원인 → 해결 → 결과
-      results: "", // TODO: 모델 평가 조건·개인 기여·회고를 확인해 추가
-      sourceUrl: "", // TODO: 프로젝트 GitHub 저장소 URL
-      demoUrl: "", // TODO: 시연 영상 또는 서비스 URL
-      gallery: [
-        { src: "./assets/drivewell-diagnosis.jpg", caption: "타이어 사진 AI 진단", alt: "타이어 이미지에서 결함을 표시한 YOLO 진단 화면" },
-        { src: "./assets/drivewell-stores.jpg", caption: "지도 기반 매장 탐색", alt: "Kakao Maps 지도와 주변 타이어 매장 목록" }
+      "icon": "{ }",
+      "title": "Service Development",
+      "description": "두 프로젝트에서 사용한 앱·서버·웹 기술",
+      "tags": [
+        "React Native · Expo",
+        "FastAPI",
+        "Java · Spring Boot",
+        "JSP · Bootstrap",
+        "MySQL"
+      ]
+    },
+    {
+      "icon": "+",
+      "title": "Planning & Collaboration",
+      "description": "서비스 기획과 팀 운영, 모델 학습 도구",
+      "tags": [
+        "서비스 기획",
+        "일정 관리",
+        "산출 문서",
+        "GitHub",
+        "Colab",
+        "Roboflow"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "maeum",
+      "title": "마음이 머무는 곳",
+      "type": "ANDROID APP · EMOTIONAL AI",
+      "previewLabel": "A SPACE FOR YOUR MIND",
+      "previewCaption": "공간, 대화, 그리고 마음의 기록",
+      "summary": "AI와 감정을 나누고, 자신의 이야기를 그림과 시로 돌아보는 공감형 AI 챗봇 앱입니다.",
+      "team": "5인 팀 프로젝트",
+      "role": "기획 · 채팅·이미지 생성 구현",
+      "period": "2026.11 ~ 2026.12",
+      "tags": [
+        "React Native · Expo",
+        "FastAPI",
+        "OpenAI API",
+        "Prompt Design"
+      ],
+      "flow": [
+        "공간 선택",
+        "AI 대화",
+        "요약 확인·수정",
+        "그림·시 생성",
+        "전시실 저장"
+      ],
+      "features": [
+        "공간별 풍경과 AI 캐릭터를 활용한 대화 경험",
+        "사용자가 확인·수정한 이야기로 그림과 시 생성",
+        "그림 생성 중에도 대화를 계속하고, 완성된 작품을 전시실에 보관"
+      ],
+      "architecture": "React Native·Expo 앱에서 FastAPI 서버에 요청합니다. 채팅은 OpenAI 텍스트 API로 처리하고, 그림 생성은 DB에 접수한 뒤 별도 작업 프로그램(worker)이 이미지 API를 호출합니다. 앱은 진행 상태를 주기적으로 확인합니다. 기본 캐릭터 지침은 매 대화 요청에 전달하며, 마음회의에는 별도의 페르소나 리마인더를 적용했습니다.",
+      "contribution": "서비스 기본 아이디어 제안과 채팅 대화 공간 기획을 담당했습니다. 원하는 동작과 구조를 정리하고 Codex를 활용해 채팅 및 이미지 생성 기능을 구현했습니다. 채팅과 그림 생성을 분리하는 방향을 제안하고, 실제 앱에서 동시 이용 동작을 확인했습니다.",
+      "troubleshooting": "채팅과 그림 생성의 동시 이용: 시간이 걸리는 그림 생성을 별도 worker가 처리하도록 분리하고, 앱에서는 작업 상태만 주기적으로 확인하도록 구성했습니다. 사용자는 그림이 생성되는 동안에도 대화를 이어갈 수 있습니다.\n\n캐릭터 개성 유지: 시니컬하고 비판적으로 설정한 캐릭터가 긴 대화에서 일반적인 챗봇처럼 응답하는 문제가 있었습니다. 기본 캐릭터 지침을 매 요청에 전달하고, 마음회의에서는 발언 직전 핵심 성격과 역할을 다시 전달하는 리마인더를 적용했습니다.",
+      "results": "실제 앱에서 이미지 생성 중 채팅이 가능한 것을 직접 확인했습니다. 리마인더 적용 후에는 대화가 길어져도 설정한 캐릭터의 말투와 성격이 유지되는 것을 직접 확인했습니다.",
+      "sourceUrl": "https://github.com/taehyunpark84-lang/maeum-2nd",
+      "demoUrl": "",
+      "gallery": [
+        {
+          "src": "./assets/maeum-chat.jpg",
+          "caption": "공간 몰입형 AI 대화",
+          "alt": "숲 풍경에서 AI 캐릭터와 대화하는 앱 화면"
+        },
+        {
+          "src": "./assets/maeum-gallery.jpg",
+          "caption": "마음의 전시실",
+          "alt": "생성한 그림과 시를 보관하는 앱 전시실 화면"
+        }
+      ],
+      "purpose": "마음이 지친 사용자가 AI와의 대화에서 감정을 이해받고, 자신의 이야기를 그림과 시로 돌아보며 위로와 힘을 얻을 수 있도록 기획했습니다.",
+      "lessons": "챗봇의 기본 대화 처리 구조를 이해하고, 생성형 AI를 활용해 처음으로 모바일 앱을 개발했습니다. 원하는 기능을 구현하려면 구체적인 기획과 명확한 구현 방향이 중요하다는 점을 배웠습니다.",
+      "demos": []
+    },
+    {
+      "id": "drivewell",
+      "title": "DRIVE WELL",
+      "type": "WEB SERVICE · COMPUTER VISION",
+      "previewLabel": "A BETTER WAY TO DRIVE",
+      "previewCaption": "사진 진단부터 교체 예약까지",
+      "summary": "타이어 사진을 AI로 점검하고, 주변 매장 탐색과 방문·픽업 예약까지 이어주는 웹 서비스입니다.",
+      "team": "3인 팀 프로젝트",
+      "role": "PM(팀장) · 발표 · AI 진단 개발",
+      "period": "2026.09 · 1개월",
+      "tags": [
+        "YOLO",
+        "OpenAI API",
+        "Spring Boot",
+        "FastAPI",
+        "MySQL"
+      ],
+      "flow": [
+        "사진 업로드",
+        "AI 진단",
+        "매장·타이어 선택",
+        "방문·픽업 예약",
+        "이력 관리"
+      ],
+      "features": [
+        "YOLO 빠른 진단과 OpenAI 진단을 선택해 타이어 사진 점검",
+        "Kakao Maps를 활용한 주변 매장 탐색과 호환 타이어 선택",
+        "방문·픽업 예약, 차량 및 진단·예약 이력 관리"
+      ],
+      "architecture": "JSP·Bootstrap 화면에서 Spring Boot의 회원·차량·예약 기능으로 연결하고, FastAPI에서 YOLO와 OpenAI 진단을 분기하는 구조입니다. 데이터 저장에는 MySQL을 사용했습니다.",
+      "contribution": "PM(팀장)으로 일정 관리, 산출 문서 작성과 팀원 간 조율을 담당하고 프로젝트를 발표했습니다. YOLO 모델 학습과 타이어 불량 판별 기능, GPT API로 이미지 진단을 요청하고 결과를 받아오는 기능을 구현했습니다. 회원·예약·픽업 등 나머지 서비스 기능은 팀 전체 구현 범위입니다.",
+      "troubleshooting": "확보한 공개 데이터가 정면 촬영과 결함이 뚜렷한 이미지에 치우쳐 있어, 다양한 실제 사진을 판별하는 데 한계가 있었습니다. YOLO 학습 결과가 기대에 미치지 못해 이를 보완할 GPT API 기반 타이어 진단 기능을 추가했습니다.",
+      "results": "직접 테스트한 사진에서는 GPT API가 YOLO 단독 진단보다 유용한 결과를 제공했고, 점검이 필요한 타이어의 문제점을 설명해 주었습니다. 이 결과는 실제 사진을 확인한 경험에 기반하며, 두 모델의 정확도를 수치로 비교한 결과는 아닙니다.",
+      "sourceUrl": "https://github.com/2026-AICampus-HealthCare-2/Key-project",
+      "demoUrl": "",
+      "gallery": [
+        {
+          "src": "./assets/drivewell-diagnosis.jpg",
+          "caption": "타이어 사진 AI 진단",
+          "alt": "타이어 이미지에서 결함을 표시한 YOLO 진단 화면"
+        },
+        {
+          "src": "./assets/drivewell-stores.jpg",
+          "caption": "지도 기반 매장 탐색",
+          "alt": "Kakao Maps 지도와 주변 타이어 매장 목록"
+        }
+      ],
+      "purpose": "타이어 점검을 위해 매장에 방문할 시간이 부족한 장거리·장시간 운전자를 대상으로 기획했습니다. 기존 차량 점검·수리 서비스와 구분되는 타이어 특화 서비스로, 사진 점검부터 교체 예약까지 연결하고자 했습니다.",
+      "lessons": "처음으로 웹 서비스를 개발하며 기획이 실제 서비스로 구현되는 전체 과정을 이해했습니다. 개발 중 불필요한 변경과 수정을 줄이려면 기획 단계에서 기능과 구현 방향을 구체적으로 정리해야 한다는 점을 배웠습니다.",
+      "demos": [
+        {
+          "label": "YOLO 진단·회원·차량·예약·픽업 시연",
+          "url": "https://www.youtube.com/watch?v=-sASpD7ZI5c"
+        },
+        {
+          "label": "OpenAI 진단·진단 이력 시연",
+          "url": "https://www.youtube.com/watch?v=C00a6yp_nE8"
+        }
       ]
     }
   ]

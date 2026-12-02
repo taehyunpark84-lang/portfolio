@@ -37,6 +37,7 @@ GitHub에서 `content.js`를 열고 연필 모양의 편집 버튼을 누르거�
 - `github`: 공개할 GitHub 프로필의 전체 URL
 - `email`: 공개할 이메일. 미입력 시 `""`로 둡니다.
 - `education`: 학교·전공, 교육과정, 자격증 등 확인된 내용
+- `certifications`: 보유 자격과 필기 합격 정보를 구분한 목록
 - `heroDescription`: 첫 화면의 소개 문장
 - `aboutLead`, `aboutDescription`: 소개 섹션의 요약과 상세 설명
 - `focus`: 소개 섹션의 관심 영역과 경험
@@ -64,8 +65,12 @@ education: "확인한 학교·전공 / 교육과정 / 자격증",
 | `contribution` | 본인이 직접 구현한 기능과 담당 범위. 팀 전체 기능과 구분해 작성 |
 | `troubleshooting` | 겪은 문제, 원인, 해결 과정, 결과 |
 | `results` | 확인 가능한 결과, 평가 조건, 배운 점과 개선 계획 |
+| `purpose` | 대상 사용자, 해결하려는 불편, 기획 의도 |
+| `lessons` | 개발·기획·팀 운영 과정에서 배운 점 |
 | `sourceUrl` | 프로젝트 GitHub 저장소의 전체 URL |
 | `demoUrl` | 공개 서비스 또는 시연 영상의 전체 URL |
+
+여러 시연 영상은 `demos` 배열에 `{ label: "화면에 표시할 설명", url: "전체 URL" }` 형식으로 추가합니다. DRIVE WELL에는 현재 두 개의 시연 영상이 연결되어 있으며, 마음이 머무는 곳의 영상은 추가 예정입니다. `demos`가 있으면 해당 목록을 사용하고, 없으면 기존 `demoUrl`을 사용합니다.
 
 그 외 `summary`, `role`, `team`, `tags`, `flow`, `features`, `architecture`도 같은 파일에서 수정할 수 있습니다. 배열의 `id`는 프로젝트 상세 창과 미리보기 연결에 사용하므로 유지하는 편이 좋습니다.
 
@@ -81,6 +86,7 @@ education: "확인한 학교·전공 / 교육과정 / 자격증",
 - `contribution`, `troubleshooting`, `results`: 항목별 추가 예정 안내를 표시합니다.
 - `sourceUrl`: 유효한 주소가 없으면 **프로젝트 소스 링크 추가 예정**으로 표시합니다.
 - `demoUrl`: 유효한 주소를 입력한 경우에만 **시연 보기** 링크를 표시합니다.
+- `demos`와 `demoUrl`이 모두 비어 있으면 **시연 영상 추가 예정**으로 표시합니다.
 
 프로젝트 소스·시연 링크는 `https://` 또는 `http://`로 시작하는 전체 URL을 사용합니다. 공란에 가짜 링크나 임의의 수치를 넣을 필요가 없습니다.
 
