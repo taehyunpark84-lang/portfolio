@@ -3,10 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>박태현 개발자 포트폴리오</title>
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="박태현의 개발자 포트폴리오. 마음이 머무는 곳과 DRIVE WELL을 통해 AI와 사용자 경험을 연결한 프로젝트를 소개합니다.">
+  <meta property="og:title" content="박태현 | AI · 서비스 개발자 포트폴리오">
+  <meta property="og:description" content="AI를 일상에 가까이. 감정 대화 앱과 타이어 진단 웹 서비스 개발 프로젝트를 소개합니다.">
+  <meta property="og:type" content="website">
+  <title>박태현 | AI · 서비스 개발자 포트폴리오</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./content.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
-  <h1>박태현 개발자 포트폴리오</h1>
-  <p>드라이브웰 · 마음이 머무는 곳</p>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="박태현 포트폴리오 홈"><span class="brand-mark">tp<span>.</span></span><span>TAEHYUN PARK</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">메뉴 <span aria-hidden="true">☰</span></button>
+      <nav id="main-nav" aria-label="주 메뉴">
+        <a href="#about">소개</a><a href="#skills">기술</a><a href="#projects">프로젝트</a><a href="#contact">연락</a>
+      </nav>
+      <a class="header-github" data-github target="_blank" rel="noopener noreferrer">GitHub <span class="external-symbol" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="short-line"></span> AI & SERVICE DEVELOPER</p>
+        <h1 id="hero-title">AI를 일상에 가까이,<br><span>경험을 더 나은 방향으로.</span></h1>
+        <p class="hero-name">안녕하세요, 개발자 <strong data-name>박태현</strong>입니다.</p>
+        <p class="hero-description" id="hero-description"></p>
+        <div class="hero-actions"><a class="button primary" href="#projects">프로젝트 살펴보기</a><a class="button secondary" href="#about">저를 소개합니다</a></div>
+        <div class="hero-footnote"><span>신입 개발자 포트폴리오</span><span>Android · Web · AI</span></div>
+      </div>
+      <div class="hero-visual" aria-label="직접 개발한 두 프로젝트의 실제 화면">
+        <div class="visual-grid" aria-hidden="true"></div>
+        <div class="visual-label"><span class="mini-icon" aria-hidden="true">{ }</span> FROM IDEA TO EXPERIENCE</div>
+        <div class="browser-mock">
+          <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>DRIVE WELL</span></div>
+          <img src="./assets/drivewell-home.jpg" alt="DRIVE WELL 웹 서비스의 메인 화면" width="866" height="536" fetchpriority="high">
+          <div class="mock-caption"><span class="project-mini-icon blue" aria-hidden="true">DW</span><span><strong>사진 한 장으로 시작하는</strong><br>타이어 관리의 새로운 흐름</span></div>
+        </div>
+        <div class="phone-mock"><img src="./assets/maeum-chat.jpg" alt="마음이 머무는 곳 앱의 공간 몰입형 대화 화면" width="532" height="1100" fetchpriority="high"></div>
+        <div class="floating-note"><span class="spark" aria-hidden="true">✳</span><span>기술의 끝에,<br><strong>사용자를 생각합니다.</strong></span></div>
+        <span class="visual-bottom-label">TWO PROJECTS. REAL EXPERIENCES.</span>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="section-heading"><p class="eyebrow">ABOUT ME</p><h2 id="about-title">기술을 배우고,<br>서비스로 연결합니다.</h2><p class="section-intro">작은 기능부터 사용자에게 닿는 흐름까지,<br>직접 만들며 배워가고 있습니다.</p></div>
+        <div class="about-content"><p class="about-lead" id="about-lead"></p><p id="about-description"></p><div class="focus-list" id="focus-list"></div>
+          <details class="pending-profile"><summary>학력 · 교육 · 자격 <span class="pending-tag">추가 예정</span></summary><p id="education"></p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <div class="section-top"><div><p class="eyebrow">TECH STACK</p><h2 id="skills-title">프로젝트에 사용한 기술</h2></div><p>직접 만든 서비스의 흐름을 기준으로 정리했습니다.</p></div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <section class="projects-section section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-top"><div><p class="eyebrow">SELECTED PROJECTS</p><h2 id="projects-title">아이디어가 서비스가 되기까지</h2></div><p>AI와 일상의 문제를 연결한 두 가지 프로젝트</p></div>
+        <div class="projects-grid" id="projects-grid"></div>
+        <p class="project-notice">개발 기간, 세부 기여 내용과 성과는 확인 후 업데이트할 예정입니다.</p>
+      </div>
+    </section>
+
+    <section class="contact-section section container" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">LET’S CONNECT</p><h2 id="contact-title">다음 경험을<br>함께 만들고 싶습니다.</h2><p>프로젝트에 대한 이야기는 GitHub에서 이어갈 수 있습니다.</p></div>
+      <div class="contact-links"><a class="contact-link" data-github target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">{ }</span><span><small>GITHUB</small><strong>taehyunpark84-lang</strong></span><span class="link-decoration" aria-hidden="true">+</span></a><div class="contact-email" id="contact-email"></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span id="year">2026</span> <span data-name>박태현</span></span><span>배우고, 만들고, 더 나아갑니다.</span><a href="#home">맨 위로</a></div></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><span>PROJECT DETAILS</span><button type="button" class="dialog-close" aria-label="프로젝트 상세 닫기">닫기 <span aria-hidden="true">×</span></button></div><div id="dialog-content"></div></dialog>
+  <noscript><div class="noscript-message">프로젝트 상세 내용을 보려면 JavaScript를 켜 주세요. 소개 프로젝트: 마음이 머무는 곳 · DRIVE WELL. <a href="https://github.com/taehyunpark84-lang">GitHub에서 보기</a></div></noscript>
 </body>
 </html>
