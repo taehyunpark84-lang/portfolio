@@ -4,6 +4,15 @@
   height: 24px;
   flex-shrink: 0;
 }
+#dialog-content .copy-line { display: block; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+#dialog-content .copy-line + .copy-line { margin-top: .35em; }
+#dialog-content .dialog-summary,
+#dialog-content .dialog-section p,
+#dialog-content .problem-steps dd,
+#dialog-content .detail-list li { line-height: 1.95; }
+#dialog-content .detail-list li + li { margin-top: 10px; }
+.service-screens .dialog-gallery { margin-top: 16px; }
+.service-screens .dialog-gallery img { width: 100%; height: auto; max-height: 390px; object-fit: contain; }
 .project-focus { display: grid; gap: 10px; margin: 20px 0 0; }
 .project-focus > div { padding: 16px 18px; border: 1px solid #dce5f5; border-left: 3px solid var(--blue); border-radius: 12px; background: #f4f7ff; }
 .project-focus dt { margin-bottom: 7px; color: #3154a0; font-size: .78rem; font-weight: 800; }
