@@ -1,0 +1,84 @@
+.ui-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.mini-icon { display: inline-flex; align-items: center; padding: 8px; }
+.spark .ui-icon { width: 30px; height: 30px; }
+.focus-item .focus-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+}
+.focus-icon .ui-icon { width: 21px; height: 21px; }
+.about-layout { align-items: start; }
+.profile-portrait {
+  width: min(320px, 100%);
+  margin: 34px 0 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.profile-portrait > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 15px;
+}
+.profile-portrait figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 14px 12px 10px;
+}
+.profile-portrait strong { font-size: 1.1rem; }
+.profile-portrait figcaption > span { font-size: .8rem; color: var(--muted); }
+.profile-facts { margin-top: 30px; border-top: 1px solid var(--line); }
+.profile-fact {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.profile-fact h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .9rem;
+  line-height: 1.8;
+  letter-spacing: -.025em;
+}
+.profile-fact h3 .ui-icon { width: 20px; height: 20px; color: var(--blue); }
+.profile-fact p { white-space: pre-line; font-size: .9rem; line-height: 1.9; }
+.profile-facts #certifications .tags { margin: 0; }
+.profile-facts .tags li { font-size: .875rem; }
+@media (max-width: 1050px) and (min-width: 801px) {
+  .profile-fact { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 800px) {
+  .profile-portrait { width: min(300px, 100%); margin-top: 28px; }
+  .section-heading { display: grid; grid-template-columns: 1fr 240px; gap: 0 28px; }
+  .section-heading > .eyebrow,
+  .section-heading > h2,
+  .section-heading > .section-intro { grid-column: 1; }
+  .section-heading > .profile-portrait { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+  .section-heading .section-intro { margin-top: 18px; }
+}
+@media (max-width: 540px) {
+  .section-heading { display: block; }
+  .section-heading > .profile-portrait { margin-top: 28px; width: min(280px, 100%); }
+  .profile-fact { grid-template-columns: 1fr; gap: 10px; }
+  .profile-portrait figcaption { padding-inline: 8px; }
+}

@@ -4,6 +4,21 @@
   if (!data) return;
   const $ = (selector) => document.querySelector(selector);
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const iconPaths = {
+    idea: '<path d="M9 18h6m-5 3h4M8.2 14.5a6 6 0 1 1 7.6 0c-.9.7-1.3 1.6-1.3 3.5h-5c0-1.9-.4-2.8-1.3-3.5Z"/>',
+    heart: '<path d="M20.4 4.6a5.4 5.4 0 0 0-7.6 0l-.8.8-.8-.8a5.4 5.4 0 0 0-7.6 7.6L12 21l8.4-8.8a5.4 5.4 0 0 0 0-7.6Z"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/>',
+    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 4v2"/>',
+    graduation: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/>',
+    book: '<path d="M12 5v16M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 2-3-3-6-3-9-2V4Z"/>',
+    award: '<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    github: '<path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.7-1.6 6.7-7A5.4 5.4 0 0 0 19.2 4c.1-1.1-.1-2.2-.6-3 0 0-1.1-.4-3.7 1.4a13 13 0 0 0-6.8 0C5.5.6 4.4 1 4.4 1a5.8 5.8 0 0 0-.6 3 5.4 5.4 0 0 0-1.5 4.4c0 5.4 3.4 6.6 6.7 7A3.4 3.4 0 0 0 8 18v4"/>'
+  };
+  const icon = (name) => `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconPaths[name] || iconPaths.idea}</svg>`;
+  document.querySelectorAll('[data-icon]').forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
   const safeUrl = (value) => {
     try { const url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : ''; }
     catch { return ''; }
@@ -22,11 +37,12 @@
   $('#hero-description').textContent = data.profile.heroDescription;
   $('#about-lead').textContent = data.profile.aboutLead;
   $('#about-description').textContent = data.profile.aboutDescription;
-  $('#education').textContent = data.profile.education || '학교·전공, 교육과정, 자격증을 정리해 추가할 예정입니다.';
-  $('.pending-profile .pending-tag').hidden = Boolean(data.profile.education);
+  const education = (data.profile.education || '').split(/\n\s*\n/);
+  $('#academic').textContent = education[0] || '추가 예정';
+  $('#training').textContent = education.slice(1).join('\n\n') || '추가 예정';
   $('#certifications').innerHTML = tags(data.profile.certifications || [], '자격');
-  $('#focus-list').innerHTML = data.profile.focus.map((item) => `<div class="focus-item"><span class="focus-icon" aria-hidden="true">${escape(item.icon)}</span><div><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p></div></div>`).join('');
-  $('#skills-grid').innerHTML = data.skills.map((skill) => `<article class="skill-card"><span class="skill-icon" aria-hidden="true">${escape(skill.icon)}</span><h3>${escape(skill.title)}</h3><p>${escape(skill.description)}</p>${tags(skill.tags)}</article>`).join('');
+  $('#focus-list').innerHTML = data.profile.focus.map((item, index) => `<div class="focus-item"><span class="focus-icon" aria-hidden="true">${icon(['search', 'chip', 'people'][index])}</span><div><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p></div></div>`).join('');
+  $('#skills-grid').innerHTML = data.skills.map((skill, index) => `<article class="skill-card"><span class="skill-icon" aria-hidden="true">${icon(['chip', 'code', 'people'][index])}</span><h3>${escape(skill.title)}</h3><p>${escape(skill.description)}</p>${tags(skill.tags)}</article>`).join('');
   const preview = (project) => project.id === 'maeum'
     ? `<div class="preview-phone"><img src="./assets/maeum-chat.jpg" alt="공간 몰입형 AI 대화 앱 화면" width="532" height="1100" loading="lazy"></div><div class="preview-phone second"><img src="./assets/maeum-gallery.jpg" alt="생성한 콘텐츠를 보관하는 마음의 전시실" width="532" height="1100" loading="lazy"></div>`
     : `<div class="preview-browser"><img src="./assets/drivewell-home.jpg" alt="DRIVE WELL 타이어 관리 웹 서비스 메인 화면" width="866" height="536" loading="lazy"></div>`;
@@ -34,8 +50,8 @@
   const email = (data.profile.email ?? '').trim();
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   $('#contact-email').innerHTML = validEmail
-    ? `<span class="contact-icon" aria-hidden="true">@</span><span><small>EMAIL</small><a href="mailto:${escape(encodeURIComponent(email))}"><strong>${escape(email)}</strong></a></span>`
-    : '<span class="contact-icon" aria-hidden="true">@</span><span><small>EMAIL</small><span class="placeholder-text">연락처 추가 예정</span></span>';
+    ? `<span class="contact-icon" aria-hidden="true">${icon('mail')}</span><span><small>EMAIL</small><a href="mailto:${escape(encodeURIComponent(email))}"><strong>${escape(email)}</strong></a></span>`
+    : `<span class="contact-icon" aria-hidden="true">${icon('mail')}</span><span><small>EMAIL</small><span class="placeholder-text">연락처 추가 예정</span></span>`;
   $('#year').textContent = new Date().getFullYear();
   $('.project-notice').hidden = data.projects.every((project) => project.period && project.contribution && project.results);
 
