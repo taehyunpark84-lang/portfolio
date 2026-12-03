@@ -11,8 +11,11 @@
 #dialog-content .problem-steps dd,
 #dialog-content .detail-list li { line-height: 1.95; }
 #dialog-content .detail-list li + li { margin-top: 10px; }
-.service-screens .dialog-gallery { margin-top: 16px; }
-.service-screens .dialog-gallery img { width: 100%; height: auto; max-height: 390px; object-fit: contain; }
+.service-screens .dialog-gallery { margin-top: 16px; align-items: stretch; }
+.service-screens .dialog-gallery figure { display: flex; flex-direction: column; }
+.service-screens .dialog-gallery a { display: block; position: relative; width: 100%; aspect-ratio: 8 / 5; background: #fff; }
+.service-screens .dialog-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: center; }
+.service-screens .dialog-gallery figcaption { min-height: 1.6em; }
 .project-focus { display: grid; gap: 10px; margin: 20px 0 0; }
 .project-focus > div { padding: 16px 18px; border: 1px solid #dce5f5; border-left: 3px solid var(--blue); border-radius: 12px; background: #f4f7ff; }
 .project-focus dt { margin-bottom: 7px; color: #3154a0; font-size: .78rem; font-weight: 800; }
