@@ -86,8 +86,16 @@
 }
 .focus-icon .ui-icon { width: 21px; height: 21px; }
 .about-layout { align-items: start; }
+#about .section-intro { font-size: 1.05rem; }
+#about .about-lead { font-size: 1.3rem; }
+#about #about-description { font-size: 1.05rem; }
+#about .focus-item h3 { font-size: 1.05rem; }
+#about .focus-item p { font-size: .94rem; }
+#about .profile-fact h3,
+#about .profile-fact p { font-size: .98rem; }
+#about .profile-facts .tags li { font-size: .9rem; }
 .profile-portrait {
-  width: min(320px, 100%);
+  width: min(230px, 100%);
   margin: 34px 0 0;
   padding: 8px;
   border: 1px solid var(--line);
@@ -138,8 +146,14 @@
   .profile-fact { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 800px) {
-  .profile-portrait { width: min(300px, 100%); margin-top: 28px; }
-  .section-heading { display: grid; grid-template-columns: 1fr 240px; gap: 0 28px; }
+  .profile-portrait { width: min(174px, 100%); margin-top: 28px; }
+  .section-heading { display: grid; grid-template-columns: 1fr 174px; gap: 0 28px; }
+  #about .about-lead { font-size: 1.22rem; }
+  #about #about-description { font-size: 1rem; }
+  #about .focus-item h3 { font-size: 1rem; }
+  #about .focus-item p { font-size: .92rem; }
+  #about .profile-fact h3,
+  #about .profile-fact p { font-size: .94rem; }
   .section-heading > .eyebrow,
   .section-heading > h2,
   .section-heading > .section-intro { grid-column: 1; }
@@ -148,7 +162,7 @@
 }
 @media (max-width: 540px) {
   .section-heading { display: block; }
-  .section-heading > .profile-portrait { margin-top: 28px; width: min(280px, 100%); }
+  .section-heading > .profile-portrait { margin-top: 28px; width: min(202px, 100%); }
   .profile-fact { grid-template-columns: 1fr; gap: 10px; }
   .profile-portrait figcaption { padding-inline: 8px; }
 }
