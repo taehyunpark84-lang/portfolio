@@ -4,6 +4,38 @@
   height: 24px;
   flex-shrink: 0;
 }
+.project-focus { display: grid; gap: 10px; margin: 20px 0 0; }
+.project-focus > div { padding: 16px 18px; border: 1px solid #dce5f5; border-left: 3px solid var(--blue); border-radius: 12px; background: #f4f7ff; }
+.project-focus dt { margin-bottom: 7px; color: #3154a0; font-size: .78rem; font-weight: 800; }
+.project-focus dd { margin: 0; color: #25324a; font-size: .88rem; font-weight: 600; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.project-focus .focus-problem { background: #fff8ef; border-color: #f0dfc8; border-left-color: #bf6a2d; }
+.project-focus .focus-problem dt { color: #925020; }
+.project-focus ul { display: grid; gap: 5px; margin: 0; padding-left: 1.1em; white-space: normal; }
+.project-card { display: flex; flex-direction: column; }
+.project-body { flex: 1; display: flex; flex-direction: column; }
+.project-body .project-summary { min-height: 0; }
+.project-body .tags { margin-bottom: 24px; }
+.project-body .project-footer { margin-top: auto; }
+.dialog-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 22px; }
+.dialog-focus dd { font-size: .9rem; }
+.personal-problems > h3 { color: #925020; }
+.problem-case { margin-top: 16px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.problem-case h4 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 20px; font-size: 1rem; line-height: 1.6; letter-spacing: -.025em; }
+.case-number { color: var(--blue); font-size: .8rem; font-weight: 800; }
+.problem-steps { display: grid; gap: 16px; margin: 0; }
+.problem-steps > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+.problem-steps dt { padding-top: 1px; font-size: .78rem; line-height: 1.85; font-weight: 800; }
+.problem-steps dd { margin: 0; font-size: .9rem; line-height: 1.85; color: #46516a; overflow-wrap: anywhere; }
+.step-problem dt { color: #925020; }
+.step-solution dt { color: #3154a0; }
+.step-result dt { color: #3e6b4a; }
+@media (max-width: 600px) {
+  .dialog-focus { grid-template-columns: minmax(0, 1fr); }
+  .project-focus > div { padding: 14px 16px; }
+  .problem-case { padding: 18px; }
+  .problem-steps > div { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .problem-steps dd { font-size: .85rem; }
+}
 .screen-collection .screen-hint { font-size: .85rem; color: var(--muted); }
 .screen-group { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .screen-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; cursor: pointer; font-weight: 700; background: var(--bg); }
