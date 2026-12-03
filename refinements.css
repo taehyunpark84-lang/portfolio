@@ -4,6 +4,10 @@
   height: 24px;
   flex-shrink: 0;
 }
+.brand-logo { display: block; width: 52px; height: 52px; flex-shrink: 0; object-fit: contain; mix-blend-mode: multiply; }
+@media (max-width: 800px) {
+  .brand-logo { width: 44px; height: 44px; }
+}
 #dialog-content .copy-line { display: block; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 #dialog-content .copy-line + .copy-line { margin-top: .35em; }
 #dialog-content .dialog-summary,
